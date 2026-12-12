@@ -23,7 +23,7 @@ type Product struct {
 	SellerID         uuid.UUID `json:"seller_id"`
 	ProductName      string    `json:"product_name"`
 	Description      string    `json:"description"`
-	BasepriceInCents int32     `json:"baseprice_in_cents"`
+	BasepriceInCents int32     `json:"base_price_in_cents"`
 	AuctionEnd       time.Time `json:"auction_end"`
 	IsSold           bool      `json:"is_sold"`
 	CreatedAt        time.Time `json:"created_at"`

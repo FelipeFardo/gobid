@@ -4,7 +4,7 @@ CREATE TABLE IF NOT EXISTS products (
   seller_id UUID NOT NULL REFERENCES users(id),
   product_name TEXT NOT NULL,
   description TEXT NOT NULL,
-  baseprice_in_cents INT NOT NULL,
+  base_price_in_cents INT NOT NULL,
   auction_end TIMESTAMPTZ NOT NULL,
 
   is_sold BOOLEAN NOT NULL DEFAULT false,

@@ -12,7 +12,7 @@ type CreateProductReq struct {
 	SellerID         uuid.UUID `json:"seller_id"`
 	ProductName      string    `json:"product_name"`
 	Description      string    `json:"description"`
-	BasepriceInCents int32     `json:"baseprice_in_cents"`
+	BasepriceInCents int32     `json:"base_price_in_cents"`
 	AuctionEnd       time.Time `json:"auction_end"`
 }
 
@@ -28,7 +28,7 @@ func (req CreateProductReq) Valid(ctx context.Context) validator.Evaluator {
 		validator.MaxChars(req.Description, 255), "description",
 		"this field must have a length between 10 and 255")
 
-	eval.CheckField(req.BasepriceInCents > 0, "baseprice_in_cents", "this field must be greater than 0")
+	eval.CheckField(req.BasepriceInCents > 0, "base_price_in_cents", "this field must be greater than 0")
 	eval.CheckField(time.Until(req.AuctionEnd) >= minAuctionDuration, "auction_end", "musr be at least two hours duration")
 
 	return eval

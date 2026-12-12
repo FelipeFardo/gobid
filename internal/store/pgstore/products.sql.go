@@ -17,7 +17,7 @@ INSERT INTO products (
   seller_id,
   product_name,
   description,
-  baseprice_in_cents,
+  base_price_in_cents,
   auction_end
 ) VALUES ($1,$2,$3,$4,$5)
 RETURNING id
@@ -27,7 +27,7 @@ type CreateProductParams struct {
 	SellerID         uuid.UUID `json:"seller_id"`
 	ProductName      string    `json:"product_name"`
 	Description      string    `json:"description"`
-	BasepriceInCents int32     `json:"baseprice_in_cents"`
+	BasepriceInCents int32     `json:"base_price_in_cents"`
 	AuctionEnd       time.Time `json:"auction_end"`
 }
 
@@ -45,7 +45,7 @@ func (q *Queries) CreateProduct(ctx context.Context, arg CreateProductParams) (u
 }
 
 const getProductById = `-- name: GetProductById :one
-SELECT id, seller_id, product_name, description, baseprice_in_cents, auction_end, is_sold, created_at, updated_at FROM products
+SELECT id, seller_id, product_name, description, base_price_in_cents, auction_end, is_sold, created_at, updated_at FROM products
 WHERE id = $1
 `
 

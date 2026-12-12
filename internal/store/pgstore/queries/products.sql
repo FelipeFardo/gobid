@@ -3,7 +3,7 @@ INSERT INTO products (
   seller_id,
   product_name,
   description,
-  baseprice_in_cents,
+  base_price_in_cents,
   auction_end
 ) VALUES ($1,$2,$3,$4,$5)
 RETURNING id;
